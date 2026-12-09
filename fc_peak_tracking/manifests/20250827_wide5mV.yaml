@@ -1,0 +1,640 @@
+dataset: '20250827'
+generated_by: tools/build_manifest.py
+notes:
+- 'input_type chi: CHI760E text export; potential in V, current in A, as exported'
+- reference electrode is not recorded in the exports -> reference_id unknown; absolute
+  half-wave potentials are withheld by design
+- composition basis (molar / volume / mass) is not recorded in the directory labels;
+  composition_x is the nominal first-component fraction of the label, used only as
+  the ordering/scaling variable of the continuity constraint
+- temperature is not recorded
+defaults:
+  input_type: chi
+  reference_id: unknown
+  current_sign: anodic_positive
+samples:
+- sample_id: LiFSI_DME_1_4_5mV_3.10_3.70V_01_CV_5mV_s_1_02
+  family_id: LiFSI/DME 1:4@5mV 3.10-3.70V
+  condition_id: LiFSI/DME 1:4 5mV 3.10-3.70V
+  file: 1_4_LiFSI_DME_10mL/01_CV_5mV_s-1_02.txt
+  composition_label: null
+  composition_x: null
+  composition_basis: null
+  scan_rate_V_s: 0.005
+  window_label: 3.10-3.70 V
+  acquisition_window_V:
+  - 3.1
+  - 3.7
+  bin_file: 1_4_LiFSI_DME_10mL/01_CV_5mV_s-1_02.bin
+- sample_id: LiFSI_DME_1_4_5mV_3.10_3.70V_01_CV_5mV_s_1_04
+  family_id: LiFSI/DME 1:4@5mV 3.10-3.70V
+  condition_id: LiFSI/DME 1:4 5mV 3.10-3.70V
+  file: 1_4_LiFSI_DME_10mL/01_CV_5mV_s-1_04.txt
+  composition_label: null
+  composition_x: null
+  composition_basis: null
+  scan_rate_V_s: 0.005
+  window_label: 3.10-3.70 V
+  acquisition_window_V:
+  - 3.1
+  - 3.7
+  bin_file: 1_4_LiFSI_DME_10mL/01_CV_5mV_s-1_04.bin
+- sample_id: LiFSI_DME_1_8.9_5mV_3.10_3.70V_01_CV_5mV_s_1_02
+  family_id: LiFSI/DME 1:8.9@5mV 3.10-3.70V
+  condition_id: LiFSI/DME 1:8.9 5mV 3.10-3.70V
+  file: 1_8.9_LiFSI_DME_10mL/01_CV_5mV_s-1_02.txt
+  composition_label: null
+  composition_x: null
+  composition_basis: null
+  scan_rate_V_s: 0.005
+  window_label: 3.10-3.70 V
+  acquisition_window_V:
+  - 3.1
+  - 3.7
+  bin_file: 1_8.9_LiFSI_DME_10mL/01_CV_5mV_s-1_02.bin
+- sample_id: LiFSI_DME_1_8.9_5mV_3.10_3.70V_01_CV_5mV_s_1_03_0.002
+  family_id: LiFSI/DME 1:8.9@5mV 3.10-3.70V
+  condition_id: LiFSI/DME 1:8.9 5mV 3.10-3.70V
+  file: 1_8.9_LiFSI_DME_10mL/01_CV_5mV_s-1_03_0.002.txt
+  composition_label: null
+  composition_x: null
+  composition_basis: null
+  scan_rate_V_s: 0.005
+  window_label: 3.10-3.70 V
+  acquisition_window_V:
+  - 3.1
+  - 3.7
+  bin_file: 1_8.9_LiFSI_DME_10mL/01_CV_5mV_s-1_03_0.002.bin
+- sample_id: DME_PC_5mV_2.65_3.90V_0_4_1_5mvs_2.65_3.9
+  family_id: DME-PC@5mV 2.65-3.90V
+  condition_id: DME-PC 5mV 2.65-3.90V
+  file: DME-PC/0-4/1-5mvs-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME-PC/0-4/1-5mvs-2.65-3.9.bin
+- sample_id: DME_PC_5mV_2.65_3.90V_1_3_1_5mVs_2.65_3.9
+  family_id: DME-PC@5mV 2.65-3.90V
+  condition_id: DME-PC 5mV 2.65-3.90V
+  file: DME-PC/1-3/1-5mVs-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME-PC/1-3/1-5mVs-2.65-3.9.bin
+- sample_id: DME_PC_5mV_2.65_3.90V_2_2_1_5mV_2.65_3.9
+  family_id: DME-PC@5mV 2.65-3.90V
+  condition_id: DME-PC 5mV 2.65-3.90V
+  file: DME-PC/2-2/1-5mV-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME-PC/2-2/1-5mV-2.65-3.9.bin
+- sample_id: DME_PC_5mV_2.65_3.90V_3_1_1_5mVs_2.65_3.9
+  family_id: DME-PC@5mV 2.65-3.90V
+  condition_id: DME-PC 5mV 2.65-3.90V
+  file: DME-PC/3-1/1-5mVs-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME-PC/3-1/1-5mVs-2.65-3.9.bin
+- sample_id: DME_PC_5mV_2.90_3.50V_0_4_3_5mvs_2.9_3.5
+  family_id: DME-PC@5mV 2.90-3.50V
+  condition_id: DME-PC 5mV 2.90-3.50V
+  file: DME-PC/0-4/3-5mvs-2.9-3.5.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.90-3.50 V
+  acquisition_window_V:
+  - 2.9
+  - 3.5
+  bin_file: DME-PC/0-4/3-5mvs-2.9-3.5.bin
+- sample_id: DME_PC_5mV_2.90_3.50V_1_3_3_5mVs_2.9_3.5
+  family_id: DME-PC@5mV 2.90-3.50V
+  condition_id: DME-PC 5mV 2.90-3.50V
+  file: DME-PC/1-3/3-5mVs-2.9-3.5.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.90-3.50 V
+  acquisition_window_V:
+  - 2.9
+  - 3.5
+  bin_file: DME-PC/1-3/3-5mVs-2.9-3.5.bin
+- sample_id: DME_DX_5mV_2.65_3.90V_1_3_1_5mVs_2.65_3.9
+  family_id: DME-DX@5mV 2.65-3.90V
+  condition_id: DME-DX 5mV 2.65-3.90V
+  file: DME_DX/1_3/1-5mVs-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_DX/1_3/1-5mVs-2.65-3.9.bin
+- sample_id: DME_DX_5mV_2.65_3.90V_2_2_1_5mVs_2.65_3.9
+  family_id: DME-DX@5mV 2.65-3.90V
+  condition_id: DME-DX 5mV 2.65-3.90V
+  file: DME_DX/2_2/1-5mVs-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_DX/2_2/1-5mVs-2.65-3.9.bin
+- sample_id: DME_DX_5mV_2.65_3.90V_3_1_1_5mVs_2.65_3.9
+  family_id: DME-DX@5mV 2.65-3.90V
+  condition_id: DME-DX 5mV 2.65-3.90V
+  file: DME_DX/3_1/1-5mVs-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_DX/3_1/1-5mVs-2.65-3.9.bin
+- sample_id: DME_DX_5mV_3.00_3.55V_1_3_6_5mVs_3_3.5
+  family_id: DME-DX@5mV 3.00-3.55V
+  condition_id: DME-DX 5mV 3.00-3.55V
+  file: DME_DX/1_3/6-5mVs-3-3.5.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.55 V
+  acquisition_window_V:
+  - 3.0
+  - 3.55
+  bin_file: DME_DX/1_3/6-5mVs-3-3.5.bin
+- sample_id: DME_DX_5mV_3.00_3.55V_2_2_4_5mVs_3_3.55
+  family_id: DME-DX@5mV 3.00-3.55V
+  condition_id: DME-DX 5mV 3.00-3.55V
+  file: DME_DX/2_2/4-5mVs-3-3.55.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.55 V
+  acquisition_window_V:
+  - 3.0
+  - 3.55
+  bin_file: DME_DX/2_2/4-5mVs-3-3.55.bin
+- sample_id: DME_DX_5mV_3.00_3.55V_3_1_3_5mVs_3_3.55
+  family_id: DME-DX@5mV 3.00-3.55V
+  condition_id: DME-DX 5mV 3.00-3.55V
+  file: DME_DX/3_1/3-5mVs-3-3.55.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.55 V
+  acquisition_window_V:
+  - 3.0
+  - 3.55
+  bin_file: DME_DX/3_1/3-5mVs-3-3.55.bin
+- sample_id: DME_EMC_5mV_2.65_3.90V_0_4_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-EMC@5mV 2.65-3.90V
+  condition_id: DME-EMC 5mV 2.65-3.90V
+  file: DME_EMC/0_4/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_EMC/0_4/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_EMC_5mV_2.65_3.90V_1_3_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-EMC@5mV 2.65-3.90V
+  condition_id: DME-EMC 5mV 2.65-3.90V
+  file: DME_EMC/1_3/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_EMC/1_3/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_EMC_5mV_2.65_3.90V_2_2_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-EMC@5mV 2.65-3.90V
+  condition_id: DME-EMC 5mV 2.65-3.90V
+  file: DME_EMC/2_2/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_EMC/2_2/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_EMC_5mV_2.65_3.90V_3_1_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-EMC@5mV 2.65-3.90V
+  condition_id: DME-EMC 5mV 2.65-3.90V
+  file: DME_EMC/3_1/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_EMC/3_1/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_EMC_5mV_3.00_3.55V_1_3_3_5mMFc_5mVS_3_3.55
+  family_id: DME-EMC@5mV 3.00-3.55V
+  condition_id: DME-EMC 5mV 3.00-3.55V
+  file: DME_EMC/1_3/3-5mMFc-5mVS-3-3.55.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.55 V
+  acquisition_window_V:
+  - 3.0
+  - 3.55
+  bin_file: DME_EMC/1_3/3-5mMFc-5mVS-3-3.55.bin
+- sample_id: DME_EMC_5mV_3.00_3.55V_2_2_3_5mMFc_5mVS_3.0_3.55
+  family_id: DME-EMC@5mV 3.00-3.55V
+  condition_id: DME-EMC 5mV 3.00-3.55V
+  file: DME_EMC/2_2/3-5mMFc-5mVS-3.0-3.55.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.55 V
+  acquisition_window_V:
+  - 3.0
+  - 3.55
+  bin_file: DME_EMC/2_2/3-5mMFc-5mVS-3.0-3.55.bin
+- sample_id: DME_FEC_5mV_2.65_3.90V_0_4_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-FEC@5mV 2.65-3.90V
+  condition_id: DME-FEC 5mV 2.65-3.90V
+  file: DME_FEC/0-4/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEC/0-4/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_FEC_5mV_2.65_3.90V_1_3_1_5mMfc_5mVs_2.65_3.9
+  family_id: DME-FEC@5mV 2.65-3.90V
+  condition_id: DME-FEC 5mV 2.65-3.90V
+  file: DME_FEC/1-3/1-5mMfc-5mVs-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEC/1-3/1-5mMfc-5mVs-2.65-3.9.bin
+- sample_id: DME_FEC_5mV_2.65_3.90V_2_2_1_5mVs_2.65_3.9
+  family_id: DME-FEC@5mV 2.65-3.90V
+  condition_id: DME-FEC 5mV 2.65-3.90V
+  file: DME_FEC/2-2/1-5mVs-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEC/2-2/1-5mVs-2.65-3.9.bin
+- sample_id: DME_FEC_5mV_2.65_3.90V_3_1_1_5mVs_2.65_3.9
+  family_id: DME-FEC@5mV 2.65-3.90V
+  condition_id: DME-FEC 5mV 2.65-3.90V
+  file: DME_FEC/3-1/1-5mVs-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEC/3-1/1-5mVs-2.65-3.9.bin
+- sample_id: DME_FEC_5mV_2.95_3.55V_2_2_5_5mMfC_5mVs_2.95_3.55
+  family_id: DME-FEC@5mV 2.95-3.55V
+  condition_id: DME-FEC 5mV 2.95-3.55V
+  file: DME_FEC/2-2/5-5mMfC-5mVs-2.95-3.55.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.95-3.55 V
+  acquisition_window_V:
+  - 2.95
+  - 3.55
+  bin_file: DME_FEC/2-2/5-5mMfC-5mVs-2.95-3.55.bin
+- sample_id: DME_FEC_5mV_2.95_3.55V_2_2_6_5mMfC_5mVs_2.95_3.55
+  family_id: DME-FEC@5mV 2.95-3.55V
+  condition_id: DME-FEC 5mV 2.95-3.55V
+  file: DME_FEC/2-2/6-5mMfC-5mVs-2.95-3.55.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.95-3.55 V
+  acquisition_window_V:
+  - 2.95
+  - 3.55
+  bin_file: DME_FEC/2-2/6-5mMfC-5mVs-2.95-3.55.bin
+- sample_id: DME_FEMC_5mV_2.65_3.90V_0_4_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-FEMC@5mV 2.65-3.90V
+  condition_id: DME-FEMC 5mV 2.65-3.90V
+  file: DME_FEMC/0_4/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEMC/0_4/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_FEMC_5mV_2.65_3.90V_1_3_2_5mMFc_5mVS_2.65_3.9
+  family_id: DME-FEMC@5mV 2.65-3.90V
+  condition_id: DME-FEMC 5mV 2.65-3.90V
+  file: DME_FEMC/1_3/2-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEMC/1_3/2-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_FEMC_5mV_2.65_3.90V_2_2_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-FEMC@5mV 2.65-3.90V
+  condition_id: DME-FEMC 5mV 2.65-3.90V
+  file: DME_FEMC/2_2/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEMC/2_2/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_FEMC_5mV_2.65_3.90V_3_1_1_5mMFc_5mVS_2.65_3.9
+  family_id: DME-FEMC@5mV 2.65-3.90V
+  condition_id: DME-FEMC 5mV 2.65-3.90V
+  file: DME_FEMC/3_1/1-5mMFc-5mVS-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_FEMC/3_1/1-5mMFc-5mVS-2.65-3.9.bin
+- sample_id: DME_SFL_5mV_2.65_3.90V_0_4_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-SFL@5mV 2.65-3.90V
+  condition_id: DME-SFL 5mV 2.65-3.90V
+  file: DME_SFL/0_4/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_SFL/0_4/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_SFL_5mV_2.65_3.90V_1_3_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-SFL@5mV 2.65-3.90V
+  condition_id: DME-SFL 5mV 2.65-3.90V
+  file: DME_SFL/1_3/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_SFL/1_3/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_SFL_5mV_2.65_3.90V_2_2_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-SFL@5mV 2.65-3.90V
+  condition_id: DME-SFL 5mV 2.65-3.90V
+  file: DME_SFL/2_2/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_SFL/2_2/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_SFL_5mV_2.65_3.90V_3_1_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-SFL@5mV 2.65-3.90V
+  condition_id: DME-SFL 5mV 2.65-3.90V
+  file: DME_SFL/3_1/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_SFL/3_1/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_SFL_5mV_3.00_3.60V_2_2_3_5mmfc_5mvs_3_3.6
+  family_id: DME-SFL@5mV 3.00-3.60V
+  condition_id: DME-SFL 5mV 3.00-3.60V
+  file: DME_SFL/2_2/3-5mmfc-5mvs-3-3.6.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_SFL/2_2/3-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_SFL_5mV_3.00_3.60V_3_1_3_5mmfc_5mvs_3_3.6
+  family_id: DME-SFL@5mV 3.00-3.60V
+  condition_id: DME-SFL 5mV 3.00-3.60V
+  file: DME_SFL/3_1/3-5mmfc-5mvs-3-3.6.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_SFL/3_1/3-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_2.65_3.90V_0_4_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-THF@5mV 2.65-3.90V
+  condition_id: DME-THF 5mV 2.65-3.90V
+  file: DME_THF/0_4/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_THF/0_4/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_THF_5mV_2.65_3.90V_1_3_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-THF@5mV 2.65-3.90V
+  condition_id: DME-THF 5mV 2.65-3.90V
+  file: DME_THF/1_3/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_THF/1_3/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_THF_5mV_2.65_3.90V_2_2_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-THF@5mV 2.65-3.90V
+  condition_id: DME-THF 5mV 2.65-3.90V
+  file: DME_THF/2_2/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_THF/2_2/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_THF_5mV_2.65_3.90V_3_1_1_5mmfc_5mvs_2.65_3.9
+  family_id: DME-THF@5mV 2.65-3.90V
+  condition_id: DME-THF 5mV 2.65-3.90V
+  file: DME_THF/3_1/1-5mmfc-5mvs-2.65-3.9.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 2.65-3.90 V
+  acquisition_window_V:
+  - 2.65
+  - 3.9
+  bin_file: DME_THF/3_1/1-5mmfc-5mvs-2.65-3.9.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_0_4_4_5mmfc_5mvs_3_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/0_4/4-5mmfc-5mvs-3-3.6.txt
+  composition_label: 0:4
+  composition_x: 0.0
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/0_4/4-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_1_3_3_5mmfc_5mvs_3_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/1_3/3-5mmfc-5mvs-3-3.6.txt
+  composition_label: '1:3'
+  composition_x: 0.25
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/1_3/3-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_2_2_5_5mmfc_5mvs_3_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/2_2/5-5mmfc-5mvs-3-3.6.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/2_2/5-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_2_2_6_5mmfc_5mvs_3_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/2_2/6-5mmfc-5mvs-3-3.6.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/2_2/6-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_2_2_8_5mmfc_5mvs_3_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/2_2/8-5mmfc-5mvs-3-3.6.txt
+  composition_label: '2:2'
+  composition_x: 0.5
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/2_2/8-5mmfc-5mvs-3-3.6.bin
+- sample_id: DME_THF_5mV_3.00_3.60V_3_1_3_5mMFc_5mVS_3.0_3.6
+  family_id: DME-THF@5mV 3.00-3.60V
+  condition_id: DME-THF 5mV 3.00-3.60V
+  file: DME_THF/3_1/3-5mMFc-5mVS-3.0-3.6.txt
+  composition_label: '3:1'
+  composition_x: 0.75
+  composition_basis: unrecorded
+  scan_rate_V_s: 0.005
+  window_label: 3.00-3.60 V
+  acquisition_window_V:
+  - 3.0
+  - 3.6
+  bin_file: DME_THF/3_1/3-5mMFc-5mVS-3.0-3.6.bin
+root: ../../20250827

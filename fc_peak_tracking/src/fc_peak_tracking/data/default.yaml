@@ -1,0 +1,234 @@
+# =============================================================================
+# PG-RPT (Physics-constrained Global Redox Peak Tracking) — default configuration
+# =============================================================================
+#
+# PARAMETER STATUS — READ FIRST
+# -----------------------------
+# Every numeric value in this file is an INITIAL HEURISTIC PARAMETER.
+# None of them has been validated against independent experimental ground truth
+# (blank CV, Fc concentration series, scan-rate series, EIS Ru, replicate CVs).
+# They are engineering starting points, NOT optimised or verified values.
+#
+# Tags used in comments:
+#   [SPEC]  value taken from the specification (historical discussion, sec. 12)
+#   [IMPL]  value added during implementation to make the spec executable
+#   [PHYS]  physical constant / theory reference (not a tuned threshold)
+#
+# Units: potentials in V and currents in A. Keys ending in `_mV` are converted
+# to V by the config reader; nothing in the core code hard-codes a threshold.
+# `null` values are handled explicitly by the validator (never silently 0).
+# =============================================================================
+
+algorithm:
+  name: physics_constrained_fc_tracking
+  version: '0.1.0'
+  deterministic: true
+
+parameter_status:
+  default: initial_heuristic_unvalidated
+  # Only list dotted keys here after independent experimental validation, and
+  # record the evidence (dataset, date, metric) in validation_evidence.
+  validated: []
+  validation_evidence: {}
+
+input:
+  potential_unit: V
+  current_unit: A
+  current_sign: anodic_positive
+  prefer_instrument_raw: true
+  allow_pdf_vector: true
+  reference_default: as_exported          # never assumed to be vs. Li/Li+
+
+preprocessing:
+  split_scan_direction: true
+  direction:
+    vertex_min_prominence_mV: 50.0        # [IMPL] min potential excursion that defines a scan reversal
+    hold_threshold_mV: 0.02               # [IMPL] |dE| per sample below this = hold / plateau sample
+    min_hold_points: 5                    # [IMPL] consecutive hold samples needed to mark a hold segment
+    min_branch_span_mV: 100.0             # [IMPL] shorter branches are not analysed
+    partial_branch_fraction: 0.8          # [IMPL] span below this fraction of the cycle window -> partial
+  cycle_pairing: anodic_then_cathodic     # Fc+ reduced on the sweep that follows the oxidation sweep
+  cycle_selection: configured_or_all
+  primary_cycle_rule: last_complete       # [IMPL] first_complete | last_complete | configured
+  selected_cycle: null                    # integer cycle key when primary_cycle_rule = configured
+  stitch_closed_loop: auto                # auto (PDF closed paths only) | always | never
+  stitch_tolerance_mV: 5.0                # [IMPL] end/start potential gap allowed for stitching
+  ir_correction: metadata_only            # none | metadata_only
+  resample_uniform_potential: true
+  potential_step_mV: 2.0                  # [SPEC]
+  interpolation: linear                   # linear | pchip
+  max_gap_mV: 10.0                        # [IMPL] no interpolation across larger gaps
+  smoothing:
+    enabled: true
+    method: savitzky_golay
+    window_mV: 15.0                       # [SPEC]
+    polyorder: 3                          # [SPEC]
+    sensitivity_windows_mV: [9.0, 25.0]   # [IMPL] alternative windows for stability check
+    position_tolerance_mV: 8.0            # [IMPL] peak counted as stable if found within this distance
+  noise:
+    method: robust_mad
+    estimator: second_difference          # [IMPL] MAD of 2nd differences of raw samples / sqrt(6)
+    min_points: 30                        # [IMPL]
+    noise_floor_A: null                   # instrument-specific; required if estimate invalid
+    diagnostic_relative_floor: 1.0e-4     # [IMPL] fraction of branch current range; DIAGNOSTIC ONLY,
+                                          #        use forces NOISE_ESTIMATE_UNRELIABLE
+    trust_pdf_vector_noise: false         # digitised vector paths do not carry instrument noise
+  baseline:
+    enabled: true
+    method: adaptive                      # adaptive | asls | masked_polynomial | none
+    prefer_matched_blank: true
+    preserve_raw_signal: true
+    asls:
+      stiffness_window_mV: 150.0          # [IMPL] lambda = (window/step)^4
+      asymmetry: 0.01                     # [IMPL]
+      iterations: 25                      # [IMPL]
+    masked_polynomial:
+      degree: 1                           # [IMPL]
+      mask_width_factor: 1.5              # [IMPL] mask = peak +/- factor * half-prominence width
+      iterations: 3                       # [IMPL]
+    sensitivity:
+      alt_method: stiffer_asls           # stiffer_asls | masked_polynomial | none  [IMPL]
+      alt_stiffness_factor: 3.0          # [IMPL] stiffer AsLS smoothness multiplier
+      position_tolerance_mV: 10.0         # [IMPL] BASELINE_SENSITIVE if alt baseline moves peak more
+      current_rel_tolerance: 0.30         # [IMPL] or changes residual peak current more (relative)
+    background_dominated_ratio: 3.0       # [IMPL] baseline variation across peak / residual prominence
+
+peak_detection:
+  adaptive_prominence: true
+  min_prominence_A: null                  # derive from noise unless calibrated
+  min_snr: 3.0                            # [SPEC] candidate generation only, not chemical identity
+  min_width_mV: null                      # configure from validation
+  min_distance_mV: null
+  detect_shoulder_peaks: true             # P3: derivative-based HINTS only; no fitted candidates
+  shoulder_min_snr: 5.0                   # [IMPL]
+  exclude_turning_points: true
+  edge_exclusion_mV: 20.0                 # [SPEC]
+  edge_warning_factor: 2.0                # [IMPL] peak within factor x exclusion zone -> EDGE_TRUNCATED
+  absolute_search_window_V: null          # no universal fixed window, e.g. [2.8, 3.6] for one batch
+  prominence_saturation_snr: 5.0          # [SPEC] P0 = 5 x noise
+  raw_refine_half_window_mV: 10.0         # [IMPL] map processed peak back onto raw samples
+  raw_match_tolerance_mV: 10.0            # [IMPL] residual peak also visible in raw signal if within
+  uncertainty_fit_half_window_mV: 12.0    # [IMPL] local quadratic fit for E_uncertainty_V
+  max_candidates_per_branch: 25           # [IMPL] most prominent kept; pruning recorded
+
+physical_constraints:
+  electron_number: 1                      # [PHYS]
+  temperature_K_default: 298.15           # [PHYS] used for theory comparison only; flagged as assumed
+  peak_separation:
+    ideal_mV: 57.0                        # [PHYS] 2.218 RT/nF at 298.15 K (reference, not threshold)
+    expected_mV: 80.0                     # [SPEC] mu, initial for 5 mV/s batch
+    tolerance_mV: 60.0                    # [SPEC] sigma
+    review_above_mV: 150.0                # [SPEC] LARGE_PEAK_SEPARATION
+    review_below_mV: 40.0                 # [SPEC] SMALL_PEAK_SEPARATION
+  current_ratio:
+    expected: 1.0                         # [PHYS]
+    log_sigma: 0.7                        # [SPEC]
+    min_residual_snr: 3.0                 # [IMPL] residual peak current below this x noise -> ratio missing
+  peak_shape:
+    template: theoretical_reversible      # theoretical_reversible | none
+    similarity: centered_cosine           # cosine | centered_cosine (raw cosine saturates for positive peaks)
+    leading_window_mV: 120.0              # [IMPL] window before the peak in scan direction
+    trailing_window_mV: 60.0              # [IMPL] window after the peak
+    max_width_stretch: 2.0                # [IMPL] bounded broadening (kinetics / iR); prevents over-fitting
+    stretch_steps: 11                     # [IMPL]
+    min_window_fraction: 0.6              # [IMPL] shape missing if less of the window is available
+
+scoring:
+  peak_separation: 0.30                   # [SPEC]
+  current_ratio: 0.20                     # [SPEC]
+  peak_shape: 0.15                        # [SPEC]
+  prominence: 0.10                        # [SPEC]
+  composition_continuity: 0.25            # [SPEC] = lambda in the global objective
+  missing_feature_policy: coverage_penalty
+  pair_acceptance_cost: 0.45              # [SPEC] tau_pair
+  max_pairs_per_cycle: 400                # [IMPL] pruning by L_eff, recorded
+
+global_optimization:
+  enabled: true
+  method: dynamic_programming
+  continuity_loss: huber
+  huber_delta: 1.5                        # [SPEC]
+  half_wave_transition_weight: 0.70       # [SPEC] alpha
+  transition_center: 0.50                 # [SPEC] tau_transition
+  midpoint_floor_mV: 25.0                 # [SPEC]
+  midpoint_scale_mV_per_fraction: 250.0   # [SPEC]
+  separation_floor_mV: 25.0               # [SPEC]
+  separation_scale_mV_per_fraction: 200.0 # [SPEC]
+  unknown_peak_uncertainty_mV: 10.0       # [SPEC] assumed, not measured
+  enforce_monotonicity: false             # must stay false (soft continuity only)
+  enforce_linearity: false                # must stay false
+  allow_missing_states: true
+  connect_across_missing: false
+  stability_lambdas: [0.0, 0.125, 0.25, 0.5]   # [IMPL] lambda sensitivity check (0 = local model)
+  outlier_z: 3.0                          # [IMPL] COMPOSITION_OUTLIER threshold on |z_E|
+  tie_tolerance: 1.0e-12                  # [IMPL] numerical tie threshold for deterministic tie-break
+
+quality_control:
+  min_effective_score_for_acceptance: 0.65  # [SPEC]
+  min_evidence_coverage: 0.75               # [SPEC]
+  min_global_margin: 0.10                   # [SPEC]
+  min_local_margin: 0.10                    # [SPEC]
+  review_min_pair_score: 0.45               # [IMPL] NULL-optimum with a pair at/above this -> review
+  competition_delta: 0.15                   # [IMPL] other pair within this L_eff of selected = competitor
+  low_snr_threshold: 10.0                   # [IMPL] LOW_SNR on the selected peaks
+  overlap_distance_factor: 1.0              # [IMPL] other candidate within factor x width -> overlap
+  high_confidence:
+    min_effective_score: 0.80               # [IMPL]
+    min_margin: 0.25                        # [IMPL]
+  medium_min_score: 0.55                    # [IMPL] review with L_eff >= this -> medium confidence
+  single_peak:
+    min_snr: 10.0                           # [IMPL]
+    max_pair_separation_mV: 300.0           # [IMPL] opposite candidates beyond this cannot pair
+  allow_ambiguous_assignment: true
+  allow_single_peak_output: true
+  allow_rejection: true
+  retain_alternative_candidates: true
+  require_review_for_shoulder_only: true
+  flag_severity:                            # info | warning | blocker  (blocker prevents auto-accept)
+    HIGH_CONFIDENCE: info
+    LARGE_PEAK_SEPARATION: blocker
+    SMALL_PEAK_SEPARATION: blocker
+    MULTIPLE_OXIDATION_PEAKS: warning
+    MULTIPLE_REDUCTION_PEAKS: warning
+    BACKGROUND_DOMINATED: blocker
+    BASELINE_SENSITIVE: blocker
+    SMOOTHING_SENSITIVE: warning
+    LOW_SNR: blocker
+    NOISE_ESTIMATE_UNRELIABLE: blocker
+    POSSIBLE_PEAK_OVERLAP: warning
+    SHOULDER_ONLY: blocker
+    EDGE_TRUNCATED: blocker
+    MISSING_OXIDATION_PEAK: warning
+    MISSING_REDUCTION_PEAK: warning
+    COMPOSITION_OUTLIER: warning
+    GLOBAL_LOCAL_DISAGREEMENT: warning
+    LAMBDA_SENSITIVE: warning
+    AMBIGUOUS_ASSIGNMENT: blocker
+    NO_RELIABLE_PAIR: warning
+    IR_UNCORRECTED: warning
+    REFERENCE_UNKNOWN: warning
+    LOCAL_ONLY: info
+    PDF_DIGITIZED: warning
+    INCOMPLETE_CYCLE: warning
+    CURRENT_UNIT_UNKNOWN: warning
+  calibration_blocking_flags: [REFERENCE_UNKNOWN, CURRENT_UNIT_UNKNOWN]
+
+output:
+  oxidation_potential: true
+  reduction_potential: true
+  half_wave_potential: true
+  peak_separation: true
+  heuristic_score: true
+  qc_flags: true
+  annotated_cv: true
+  diagnostic_plots: true
+  family_plots: true
+  save_raw_and_processed: true
+  save_all_candidates: true
+  save_config_snapshot: true
+  max_alternatives: 5
+  figure_formats: [png, svg]
+  dpi: 150
+  oxidation_color: '#E81018'
+  reduction_color: '#05A81F'
+  use_hollow_for_review: true

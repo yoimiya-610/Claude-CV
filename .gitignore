@@ -1,0 +1,32 @@
+# ---- raw experimental data (stays on the lab machine) -------------------
+20250827/
+
+# ---- generated outputs (recreate with the commands in fc_peak_tracking/README.md)
+real_data_output/
+real_data_wide5mV/
+demo_output/
+validation_output/
+pdf_report.json
+
+# figures written by any run
+figures/
+*.png
+*.svg
+
+# ---- python -------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# ---- editors / OS -------------------------------------------------------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fc-peak-tracking"
+version = "0.1.0"
+description = "Physics-constrained global redox peak tracking (PG-RPT) for Fc/Fc+ cyclic voltammetry"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "PG-RPT development" }]
+keywords = ["electrochemistry", "cyclic voltammetry", "ferrocene", "peak detection"]
+dependencies = [
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "matplotlib>=3.6",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+# PDF vector input; if absent the pdfplumber back-end is used when installed
+pdf = ["PyMuPDF>=1.23"]
+pdf-fallback = ["pdfplumber>=0.10"]
+# SciPy is never required at runtime; it is used for cross-checks in tests
+scipy = ["scipy>=1.10"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+fc-peak-tracking = "fc_peak_tracking.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fc_peak_tracking = ["data/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
